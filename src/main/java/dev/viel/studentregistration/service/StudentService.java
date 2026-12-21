@@ -1,19 +1,13 @@
 package dev.viel.studentregistration.service;
 
 import dev.viel.studentregistration.entity.Student;
-import dev.viel.studentregistration.exception.InvalidIdException;
-import dev.viel.studentregistration.exception.InvalidMajorException;
-import dev.viel.studentregistration.exception.StudentAlreadyEnrolledException;
-import dev.viel.studentregistration.exception.StudentNotFoundException;
-import dev.viel.studentregistration.exception.StudentNotFoundInCourseException;
+import dev.viel.studentregistration.exception.*;
 import dev.viel.studentregistration.repository.StudentRepository;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -57,22 +51,18 @@ public class StudentService {
             throw new InvalidMajorException();
         }
 
-        List<Student> students = studentRepository.findByCourse(course);
+        List<Student> studentsInTheCourse = studentRepository.findByCourse(course);
 
-        if(students.isEmpty()){
+        if(studentsInTheCourse.isEmpty()){
             throw new StudentNotFoundInCourseException();
         }
 
-        return students;
+        return studentsInTheCourse;
     }
 
-    public Student updateStudentCourse(String name, String course) {
+    public Student updateStudentCourse(UUID id, String course) {
 
-        Student registeredStudent = studentRepository.findByName(name);
-
-        if (Objects.isNull(registeredStudent)) {
-            throw new StudentNotFoundException();
-        }
+        Student registeredStudent = findById(id);
 
         registeredStudent.setCourse(course);
 
@@ -80,10 +70,7 @@ public class StudentService {
     }
 
     public Student findById(UUID id) {
-        if(!studentRepository.existsById(id)){
-            throw new StudentNotFoundException();
-        }
 
-        return studentRepository.findById(id).get();
+        return studentRepository.findById(id).orElseThrow(StudentNotFoundException::new);
     }
 }

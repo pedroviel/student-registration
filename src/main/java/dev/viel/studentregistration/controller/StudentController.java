@@ -52,10 +52,10 @@ public class StudentController {
         return ResponseEntity.ok().body(studentMapper.toDto(student));
     }
 
-    @PutMapping
-    public ResponseEntity<StudentDto> updateStudentCourse(@RequestParam String name, @RequestParam String course) {
+    @PutMapping("/{id}")
+    public ResponseEntity<StudentDto> updateStudentCourse(@PathVariable UUID id, @RequestParam String course) {
 
-        Student student = studentService.updateStudentCourse(name, course);
-        return ResponseEntity.accepted().body(studentMapper.toDto(student));
+        Student student = studentService.updateStudentCourse(id, course);
+        return ResponseEntity.ok().body(studentMapper.toDto(student));
     }
 }
