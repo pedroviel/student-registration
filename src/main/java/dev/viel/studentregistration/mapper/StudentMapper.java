@@ -29,6 +29,6 @@ public class StudentMapper {
             return null;
         }
 
-        return new Student(dto.id(), dto.name(), dto.course());
+        return new Student(dto.name(), dto.course());
     }
 }

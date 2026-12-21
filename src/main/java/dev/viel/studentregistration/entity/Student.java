@@ -29,6 +29,11 @@ public class Student {
     private String name;
     private String course;
 
+    public Student(String name, String course) {
+        this.name = name;
+        this.course = course;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Student student)) return false;
