@@ -7,9 +7,9 @@ public record StudentDto(
 
         UUID id,
 
-        @NotBlank
+        @NotBlank(message = "must not be blank")
         String name,
 
-        @NotBlank
+        @NotBlank(message = "must not be blank")
         String course
 ){}
