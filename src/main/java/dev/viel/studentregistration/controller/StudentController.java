@@ -6,6 +6,7 @@ import dev.viel.studentregistration.mapper.StudentMapper;
 import dev.viel.studentregistration.service.StudentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,7 +27,7 @@ public class StudentController {
         Student student = studentMapper.toEntity(studentDTO);
         Student savedStudent = studentService.createStudent(student);
 
-        return ResponseEntity.accepted().body(studentMapper.toDto(savedStudent));
+        return ResponseEntity.status(HttpStatus.CREATED).body(studentMapper.toDto(savedStudent));
     }
 
     @DeleteMapping
