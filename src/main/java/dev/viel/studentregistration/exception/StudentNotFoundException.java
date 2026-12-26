@@ -1,8 +1,7 @@
 package dev.viel.studentregistration.exception;
 
 public class StudentNotFoundException extends RuntimeException {
-    public StudentNotFoundException()
-    {
+    public StudentNotFoundException() {
         super("student not found!");
     }
 }

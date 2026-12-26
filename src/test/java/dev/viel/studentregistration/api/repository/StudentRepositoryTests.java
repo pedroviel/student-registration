@@ -2,12 +2,12 @@ package dev.viel.studentregistration.api.repository;
 
 import dev.viel.studentregistration.entity.Student;
 import dev.viel.studentregistration.repository.StudentRepository;
-import org.junit.jupiter.api.Test;
 import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.boot.jdbc.EmbeddedDatabaseConnection;
+import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,20 +20,44 @@ public class StudentRepositoryTests {
     private StudentRepository studentRepository;
 
     @Test
-    public void findByNameAndCourse_shouldReturnStudentFiltered() {
+    public void existsByNameAndLastNameAndCourse_shouldReturnTrue() {
 
         //Arrange
         Student student = Student.builder()
                 .name("Pedro")
+                .lastName("Viel")
+                .course("Engenharia da Computação").build();
+        Student student2 = Student.builder()
+                .name("Pedro")
+                .lastName("Silva")
                 .course("Engenharia da Computação").build();
 
         //Act
         studentRepository.save(student);
-        Student studentFiltered = studentRepository.findByNameAndCourse(student.getName(), student.getCourse());
+        studentRepository.save(student2);
+        boolean isEnrolled = studentRepository.existsByNameAndLastNameAndCourse(student.getName(), student.getLastName(), student.getCourse());
+        boolean isEnrolled2 = studentRepository.existsByNameAndLastNameAndCourse(student2.getName(), student2.getLastName(), student2.getCourse());
 
         //Assert
-        Assertions.assertThat(studentFiltered.getName()).isEqualTo("Pedro");
-        Assertions.assertThat(studentFiltered.getCourse()).isEqualTo("Engenharia da Computação");
+        Assertions.assertThat(isEnrolled).isTrue();
+        Assertions.assertThat(isEnrolled2).isTrue();
+    }
+
+    @Test
+    public void existsByNameAndLastNameAndCourse_shouldReturnFalse() {
+
+        //Arrange
+        Student student = Student.builder()
+                .name("Pedro")
+                .lastName("Viel")
+                .course("Engenharia da Computação").build();
+
+        //Act
+        studentRepository.save(student);
+        boolean isEnrolled = studentRepository.existsByNameAndLastNameAndCourse(student.getName(), "Silva", student.getCourse());
+
+        //Assert
+        Assertions.assertThat(isEnrolled).isFalse();
     }
 
     @Test

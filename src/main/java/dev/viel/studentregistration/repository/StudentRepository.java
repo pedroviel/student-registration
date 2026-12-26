@@ -4,12 +4,10 @@ import dev.viel.studentregistration.entity.Student;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
 
-public interface StudentRepository extends JpaRepository<Student, UUID> {
-    Student findByNameAndCourse(String name, String course);
+public interface StudentRepository extends JpaRepository<Student, Long> {
     Student findByName(String name);
     List<Student> findByCourse(String course);
+    boolean existsByNameAndLastNameAndCourse(String name, String lastName, String course);
     boolean existsByCourse(String course);
 }

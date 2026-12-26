@@ -11,7 +11,7 @@ public class StudentMapper {
 
     public StudentDto toDto(Student student) {
 
-        return new StudentDto(student.getId(), student.getName(), student.getCourse());
+        return new StudentDto(student.getId(), student.getName(), student.getLastName(), student.getCourse());
     }
 
     public List<StudentDto> toDtoList(List<Student> students) {
@@ -29,6 +29,6 @@ public class StudentMapper {
             return null;
         }
 
-        return new Student(dto.name(), dto.course());
+        return new Student(dto.name(), dto.lastName(), dto.course());
     }
 }

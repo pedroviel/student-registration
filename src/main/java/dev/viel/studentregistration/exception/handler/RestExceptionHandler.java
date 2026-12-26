@@ -1,16 +1,13 @@
 package dev.viel.studentregistration.exception.handler;
 
-import dev.viel.studentregistration.exception.InvalidIdException;
-import dev.viel.studentregistration.exception.InvalidMajorException;
-import dev.viel.studentregistration.exception.StudentNotFoundInCourseException;
-import dev.viel.studentregistration.exception.StudentNotFoundException;
-import dev.viel.studentregistration.exception.StudentAlreadyEnrolledException;
+import dev.viel.studentregistration.exception.*;
 import dev.viel.studentregistration.exception.model.ApiError;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -33,7 +30,9 @@ public class RestExceptionHandler {
 
     @ExceptionHandler({
             StudentNotFoundInCourseException.class,
-            StudentNotFoundException.class
+            StudentNotFoundException.class,
+            IdNotFoundException.class,
+            CourseNotFoundException.class
     })
     public ResponseEntity<ApiError> notFoundException(RuntimeException ex) {
         ApiError apiError = ApiError
@@ -45,23 +44,6 @@ public class RestExceptionHandler {
                 .build();
 
         return new ResponseEntity<>(apiError, HttpStatus.NOT_FOUND);
-    }
-
-    @ExceptionHandler({
-            InvalidMajorException.class,
-            InvalidIdException.class
-    })
-    public ResponseEntity<ApiError> argumentNotValidException(RuntimeException ex) {
-
-        ApiError apiError = ApiError
-                .builder()
-                .timestamp(LocalDateTime.now())
-                .code(HttpStatus.BAD_REQUEST.value())
-                .status(HttpStatus.BAD_REQUEST.name())
-                .errors((List.of(ex.getMessage())))
-                .build();
-
-        return new ResponseEntity<>(apiError, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(StudentAlreadyEnrolledException.class)
@@ -92,6 +74,20 @@ public class RestExceptionHandler {
                 .code(HttpStatus.BAD_REQUEST.value())
                 .status(HttpStatus.BAD_REQUEST.name())
                 .errors(errorList)
+                .build();
+
+        return new ResponseEntity<>(apiError, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiError> typeMismatchException(MethodArgumentTypeMismatchException ex) {
+
+        ApiError apiError = ApiError
+                .builder()
+                .timestamp(LocalDateTime.now())
+                .code(HttpStatus.BAD_REQUEST.value())
+                .status(HttpStatus.BAD_REQUEST.name())
+                .errors(List.of("Invalid value '" + ex.getValue() +"' for parameter: '" + ex.getName() + "' it must be a number!"))
                 .build();
 
         return new ResponseEntity<>(apiError, HttpStatus.BAD_REQUEST);

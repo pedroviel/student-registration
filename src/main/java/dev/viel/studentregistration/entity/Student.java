@@ -11,9 +11,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.Objects;
-import java.util.UUID;
-
 @Getter
 @Setter
 @Entity
@@ -24,24 +21,15 @@ import java.util.UUID;
 public class Student {
 
     @Id
-    @GeneratedValue( strategy = GenerationType.UUID)
-    private UUID id;
+    @GeneratedValue( strategy = GenerationType.IDENTITY)
+    private Long id;
     private String name;
+    private String lastName;
     private String course;
 
-    public Student(String name, String course) {
+    public Student(String name, String lastName, String course) {
         this.name = name;
+        this.lastName = lastName;
         this.course = course;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (!(o instanceof Student student)) return false;
-        return id != null && Objects.equals(id, student.id);
-    }
-
-    @Override
-    public int hashCode() {
-        return getClass().hashCode();
     }
 }

@@ -5,50 +5,54 @@ import dev.viel.studentregistration.exception.*;
 import dev.viel.studentregistration.repository.StudentRepository;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class StudentService {
 
     private final StudentRepository studentRepository;
 
-    @NonNull
-    public Student createStudent(Student student) {
+    public Student createStudent(@NonNull Student student) {
 
         String name = student.getName();
+        String lastName = student.getLastName();
         String course = student.getCourse();
 
-        Student registered = studentRepository.findByNameAndCourse(name, course);
-
-        if(registered != null){
+        if (studentRepository.existsByNameAndLastNameAndCourse(name, lastName, course)) {
             throw new StudentAlreadyEnrolledException();
         }
 
-        System.out.println(name + " successfully registered!");
+        Student registered = studentRepository.save(student);
 
-        return studentRepository.save(student);
+        log.info("student registered with id {}", registered.getId());
+
+        return registered;
     }
 
-    public void deleteStudent(UUID studentId) {
+    public void deleteStudent(Long studentId) {
 
         if(!studentRepository.existsById(studentId)){
-            throw new InvalidIdException();
+            throw new IdNotFoundException();
         }
 
-        String name = studentRepository.findById(studentId).get().getName();
+        Student student = studentRepository.findById(studentId).get();
+        String name = student.getName();
+        String lastName = student.getLastName();
 
         studentRepository.deleteById(studentId);
-        System.out.println(name + " successfully deleted!");
+
+        log.info("{}{} successfully deleted!", name, lastName);
     }
 
     public List<Student> findStudentsByCourse(String course) {
 
         if(!studentRepository.existsByCourse(course)){
-            throw new InvalidMajorException();
+            throw new CourseNotFoundException();
         }
 
         List<Student> studentsInTheCourse = studentRepository.findByCourse(course);
@@ -60,7 +64,7 @@ public class StudentService {
         return studentsInTheCourse;
     }
 
-    public Student updateStudentCourse(UUID id, String course) {
+    public Student updateStudentCourse(Long id, String course) {
 
         Student registeredStudent = findById(id);
 
@@ -69,7 +73,7 @@ public class StudentService {
         return studentRepository.save(registeredStudent);
     }
 
-    public Student findById(UUID id) {
+    public Student findById(Long id) {
 
         return studentRepository.findById(id).orElseThrow(StudentNotFoundException::new);
     }
