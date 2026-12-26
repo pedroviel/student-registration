@@ -1,7 +1,6 @@
 # Student Registration
 
-A REST API developed as a simple CRUD application, allowing you to create students, assigning their course, 
-and each one has an ID, generated when created.
+A REST API built as a simple CRUD to register students and their courses. Each student gets an ID when created.
 
 ## Technologies
 
@@ -10,6 +9,7 @@ and each one has an ID, generated when created.
 - H2 Database
 - Lombok
 - Maven
+- Swagger
 
 ## How to execute
 
@@ -37,16 +37,16 @@ The API will be available at http://localhost:8080/students.
 
 ## Endpoints
 
-You can test all the endpoints by opening the Swagger UI at http://localhost:8080/swagger-ui/index.html, or by using a tool like Postman
+You can test all the endpoints by opening the Swagger UI at http://localhost:8080/swagger-ui/index.html, or by using a tool like Postman.
 
 * `POST /students` Create a new student.
 * `GET /students?course={course}` List students by course.
-* `GET /students/{uuid}` Find a student by ID.
-* `PUT /students/{uuid}?course={course}` Update student's course.
-* `DELETE /students?id={uuid}`  Delete a student by ID.
+* `GET /students/{id}` Find a student by ID.
+* `PUT /students/{id}?course={course}` Update student's course.
+* `DELETE /students?id={id}` Delete a student by ID.
 
 ## Payload example for POST
 
 ````
-{"name": "Pedro", "course": "Computer Engineering"}
+{"name": "Pedro", "lastName": "Viel", "course": "Computer Engineering"}
 ````
