@@ -13,10 +13,10 @@ public class Course {
 
     @Id
     @GeneratedValue( strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
 
     @Column(unique = true, nullable = false)
-    String name;
+    private String name;
 
-    Integer durationInYears;
+    private Integer durationInYears;
 }
