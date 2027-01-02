@@ -2,9 +2,11 @@ package dev.viel.studentregistration.mapper;
 
 import dev.viel.studentregistration.controller.dto.StudentDto;
 import dev.viel.studentregistration.entity.Student;
+import lombok.NonNull;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Objects;
 
 @Component
 public class StudentMapper {
@@ -24,10 +26,7 @@ public class StudentMapper {
     }
 
     public Student toEntity(StudentDto dto) {
-
-        if(dto == null) {
-            return null;
-        }
+        Objects.requireNonNull(dto, "dto must not be null");
 
         return new Student(dto.name(), dto.lastName(), dto.course());
     }
