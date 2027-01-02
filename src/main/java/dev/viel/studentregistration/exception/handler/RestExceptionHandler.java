@@ -46,7 +46,10 @@ public class RestExceptionHandler {
         return new ResponseEntity<>(apiError, HttpStatus.NOT_FOUND);
     }
 
-    @ExceptionHandler(StudentAlreadyEnrolledException.class)
+    @ExceptionHandler({
+            StudentAlreadyEnrolledException.class,
+            CourseAlreadyExistsException.class
+    })
     public ResponseEntity<ApiError> alreadyExistsException(RuntimeException ex) {
 
         ApiError apiError = ApiError
@@ -87,7 +90,7 @@ public class RestExceptionHandler {
                 .timestamp(LocalDateTime.now())
                 .code(HttpStatus.BAD_REQUEST.value())
                 .status(HttpStatus.BAD_REQUEST.name())
-                .errors(List.of("Invalid value '" + ex.getValue() +"' for parameter: '" + ex.getName() + "' it must be a number!"))
+                .errors(List.of("Invalid value '" + ex.getValue() + "' for parameter: '" + ex.getName() + "' it must be a number!"))
                 .build();
 
         return new ResponseEntity<>(apiError, HttpStatus.BAD_REQUEST);
