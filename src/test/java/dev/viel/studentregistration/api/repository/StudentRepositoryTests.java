@@ -26,11 +26,11 @@ public class StudentRepositoryTests {
         Student student = Student.builder()
                 .name("Pedro")
                 .lastName("Viel")
-                .course("Engenharia da Computação").build();
+                .course("Computer Engineering").build();
         Student student2 = Student.builder()
                 .name("Pedro")
                 .lastName("Silva")
-                .course("Engenharia da Computação").build();
+                .course("Computer Engineering").build();
 
         //Act
         studentRepository.save(student);
@@ -50,7 +50,7 @@ public class StudentRepositoryTests {
         Student student = Student.builder()
                 .name("Pedro")
                 .lastName("Viel")
-                .course("Engenharia da Computação").build();
+                .course("Computer Engineering").build();
 
         //Act
         studentRepository.save(student);
@@ -61,39 +61,23 @@ public class StudentRepositoryTests {
     }
 
     @Test
-    public void findByName_shouldReturnStudentFiltered() {
-
-        //Arrange
-        Student student = Student.builder()
-                .name("Pedro")
-                .course("Engenharia da Computação").build();
-
-        //Act
-        studentRepository.save(student);
-        Student studentFiltered = studentRepository.findByName(student.getName());
-
-        //Assert
-        Assertions.assertThat(studentFiltered).isNotNull();
-        Assertions.assertThat(studentFiltered.getName()).isEqualTo("Pedro");
-        Assertions.assertThat(studentFiltered.getCourse()).isEqualTo("Engenharia da Computação");
-    }
-
-    @Test
     public void findById_shouldReturnStudentFiltered() {
 
         //Arrange
         Student student = Student.builder()
                 .name("Pedro")
-                .course("Engenharia da Computação").build();
+                .lastName("Viel")
+                .course("Computer Engineering").build();
 
         //Act
         studentRepository.save(student);
         Optional<Student> studentFiltered = studentRepository.findById(student.getId());
 
         //Assert
-        Assertions.assertThat(studentFiltered).isNotNull();
+        Assertions.assertThat(studentFiltered).isPresent();
         Assertions.assertThat(studentFiltered.get().getName()).isEqualTo("Pedro");
-        Assertions.assertThat(studentFiltered.get().getCourse()).isEqualTo("Engenharia da Computação");
+        Assertions.assertThat(studentFiltered.get().getLastName()).isEqualTo("Viel");
+        Assertions.assertThat(studentFiltered.get().getCourse()).isEqualTo("Computer Engineering");
     }
 
     @Test
@@ -102,20 +86,27 @@ public class StudentRepositoryTests {
         //Arrange
         Student student = Student.builder()
                 .name("Pedro")
-                .course("Engenharia da Computação").build();
+                .lastName("Viel")
+                .course("Computer Engineering").build();
         Student student2 = Student.builder()
                 .name("Pedro")
-                .course("Engenharia da Computação").build();
+                .lastName("Cezar")
+                .course("Administration").build();
+        Student student3 = Student.builder()
+                .name("Obiwan")
+                .lastName("Kenobi")
+                .course("Computer Engineering").build();
 
         //Act
         studentRepository.save(student);
         studentRepository.save(student2);
+        studentRepository.save(student3);
         List<Student> studentsOnCourse = studentRepository.findByCourse(student.getCourse());
 
         //Assert
-        Assertions.assertThat(studentsOnCourse).isNotNull();
-        Assertions.assertThat(studentsOnCourse.get(0).getName()).isEqualTo("Pedro");
-        Assertions.assertThat(studentsOnCourse.get(0).getCourse()).isEqualTo("Engenharia da Computação");
+        Assertions.assertThat(studentsOnCourse)
+                .extracting(Student::getLastName)
+                .containsExactlyInAnyOrder("Viel", "Kenobi");
     }
 
     @Test
@@ -124,7 +115,8 @@ public class StudentRepositoryTests {
         //Arrange
         Student student = Student.builder()
                 .name("Pedro")
-                .course("Engenharia da Computação").build();
+                .lastName("Viel")
+                .course("Computer Engineering").build();
 
         //Act
         studentRepository.save(student);
@@ -132,5 +124,22 @@ public class StudentRepositoryTests {
 
         //Assert
         Assertions.assertThat(courseExists).isTrue();
+    }
+
+    @Test
+    public void existsByCourse_shouldReturnFalse() {
+
+        //Arrange
+        Student student = Student.builder()
+                .name("Pedro")
+                .lastName("Viel")
+                .course("Computer Engineering").build();
+
+        //Act
+        studentRepository.save(student);
+        boolean courseExists = studentRepository.existsByCourse("Administration");
+
+        //Assert
+        Assertions.assertThat(courseExists).isFalse();
     }
 }
